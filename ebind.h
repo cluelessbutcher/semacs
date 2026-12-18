@@ -5,6 +5,7 @@
 
 struct key_tab keytab[NBINDS] = {
 	{ CONTROL | '@', cmd_set_mark },
+	{ CTLX | ' ', cmd_set_mark },
 	{ CONTROL | 'A', cmd_beginning_of_line },
 	{ CONTROL | 'B', cmd_backward_character },
 	{ CONTROL | 'D', cmd_smart_delete },
@@ -125,6 +126,7 @@ struct key_tab keytab[NBINDS] = {
 	{ CTLC | ';', cmd_comment_toggle },
 	{ CTLC | 'C', cmd_comment_toggle },
 	{ CTLC | 'G', cmd_goto_line },
+	{ CTLX | 'G', cmd_goto_line },
 	{ CTLC | 'L', cmd_toggle_line_numbers },
 	{ CTLC | 'A', cmd_toggle_auto_pair },
 	{ CTLC | 'I', cmd_toggle_auto_indent },

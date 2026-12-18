@@ -124,9 +124,11 @@ def main():
 
     # Selection and Backspace.
     edit_case("Backspace deletes the selection made with C-SPC", "hello world", [b"\x00"] + [b"\x1b[C"] * 5 + [b"\x7f"], " world\n")
+    edit_case("C-x SPC starts a selection (macOS set-mark key)", "hello world", [b"\x18 "] + [b"\x1b[C"] * 5 + [b"\x7f"], " world\n")
     edit_case("Backspace deletes a selection across lines", "l1\nl2\nl3", [b"\x00", b"\x0e", b"\x0e", b"\x7f"], "l3\n")
 
     # C-x C-d duplicates the line below.
+    edit_case("C-x g goes to a line number", "l1\nl2\nl3", [b"\x18g", b"3", ENTER, b"Z"], "l1\nl2\nZl3\n")
     edit_case("C-x C-d duplicates the line", "l1\nl2", [b"\x18\x04"], "l1\nl1\nl2\n")
 
     # Whole-line deletion, like VS Code Ctrl+Shift+K.

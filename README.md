@@ -2,6 +2,12 @@
 
 C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 
+## Notes for macOS
+
+- Set mark / start selection: `C-x SPC`. Ctrl+Space is reserved by macOS for switching the input source, so the editor never receives it.
+- Go to line: `C-x g`.
+- Keys that macOS may use for its own shortcuts (Ctrl+Space, Ctrl+Arrow for Spaces, Cmd combinations) are avoided for every editor command. Option (Alt) combinations work when the terminal is set to treat Option as Meta.
+
 ## Help
 
 | Key | Action |
@@ -67,7 +73,7 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 | `M-{` / `C-<up>` | Previous paragraph |
 | `M-<` / `C-<home>` | Start of the buffer |
 | `M->` / `C-<end>` | End of the buffer |
-| `M-g g` / `M-g M-g` / `C-c g` | Go to a line number |
+| `C-x g` / `M-g g` / `M-g M-g` / `C-c g` | Go to a line number |
 | `M-g TAB` / `M-g c` | Go to a column |
 | `C-M-f` | Jump over the next bracketed expression, string or word |
 | `C-M-b` | Jump back over the previous one |
@@ -126,7 +132,8 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 
 | Key | Action |
 |---|---|
-| `C-SPC` / `C-@` | Start a selection at the cursor (press twice to cancel; `C-u C-SPC` jumps to the mark) |
+| `C-x SPC` | Start a selection at the cursor (press twice to cancel; `C-u C-x SPC` jumps to the mark). This is the macOS key; see Notes for macOS below |
+| `C-SPC` / `C-@` | Same as `C-x SPC`, where the terminal sends it (not on macOS: Ctrl+Space switches the input source) |
 | `S-<arrows>` | Select while moving (VS Code style) |
 | `S-<home>` / `S-<end>` | Select to the start or end of the line |
 | `C-S-<left>` / `C-S-<right>` | Select by word |
