@@ -28,7 +28,7 @@ void usage(int status)
 	fputs("      @<file>     run <file> as the startup file\n", stdout);
 	fputs("      --help      display this help and exit\n", stdout);
 	fputs("      --version   output version information and exit\n\n", stdout);
-	fputs("Inside the editor press F1 (or C-c h) for help, M-x describe-bindings for all key bindings.\n", stdout);
+	fputs("Inside the editor press C-c h for help, M-x describe-bindings for all key bindings.\n", stdout);
 
 	exit(status);
 }

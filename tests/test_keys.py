@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-"""Keyboard and file tests for Sorena Emacs.
-
-Each test starts the editor in a pseudo-terminal, sends real key sequences
-and checks the files on disk. Works on Linux and macOS (no extra packages).
-
-Usage:  python3 tests/test_keys.py ./emacs
-"""
 
 import fcntl
 import os
@@ -25,20 +17,18 @@ CTRL_K = b"\x0b"
 CTRL_W = b"\x17"
 CTRL_X = b"\x18"
 ENTER = b"\r"
-SAVE = b"\x18\x13"          # C-x C-s
-FIND_FILE = b"\x18\x06"     # C-x C-f
-WRITE_FILE = b"\x18\x17"    # C-x C-w
+SAVE = b"\x18\x13"
+FIND_FILE = b"\x18\x06"
+WRITE_FILE = b"\x18\x17"
 HOME = b"\x1b[H"
 END = b"\x1b[F"
-F1 = b"\x1bOP"
-CTRL_BACKSPACE = b"\x08"     # what terminals send for Ctrl+Backspace
-OPTION_BACKSPACE = b"\x1b\x7f"  # Alt/Option + Backspace (Option as Meta)
+CTRL_BACKSPACE = b"\x08"
+OPTION_BACKSPACE = b"\x1b\x7f"
 CTRL_DELETE = b"\x1b[3;5~"
-OPTION_SHIFT_DOWN = b"\x1b[1;4B"  # Alt+Shift+Down (VS Code: duplicate line)
+OPTION_SHIFT_DOWN = b"\x1b[1;4B"
 
 
 def session(binary, args, cwd, steps, settle=0.3):
-    """Run the editor, send each step, return (screen output, still running)."""
     pid, fd = pty.fork()
     if pid == 0:
         os.chdir(cwd)
@@ -106,13 +96,11 @@ def main():
         got = read(os.path.join(d, "t.txt"))
         check(name, got == expected, "got %r, want %r" % (got, expected))
 
-    # Typing and saving.
     d = tempfile.mkdtemp()
     session(binary, ["note.txt"], d, [b"hi", SAVE])
     got = read(os.path.join(d, "note.txt")) if os.path.exists(os.path.join(d, "note.txt")) else None
     check("type and save a new file", got == "hi\n", "got %r" % got)
 
-    # Word deletion, VS Code style.
     edit_case("Ctrl+Backspace deletes a word", "hello world", [END, CTRL_BACKSPACE], "hello \n")
     edit_case("Ctrl+Backspace twice", "one two three", [END, CTRL_BACKSPACE, CTRL_BACKSPACE], "one \n")
     edit_case("Option+Backspace deletes a word", "hello world", [END, OPTION_BACKSPACE], "hello \n")
@@ -120,34 +108,32 @@ def main():
     edit_case("Backspace deletes one character", "abc", [END, b"\x7f"], "ab\n")
 
     edit_case("C-w deletes the word before the cursor when nothing is selected", "hello world", [END, b"\x17"], "hello \n")
-    edit_case("C-w cuts the selection", "hello world", [HOME, b"\x00"] + [b"\x1b[C"] * 5 + [b"\x17"], " world\n")
+    edit_case("C-w cuts the selection", "hello world", [HOME, b"\x18 "] + [b"\x1b[C"] * 5 + [b"\x17"], " world\n")
 
-    # Selection and Backspace.
-    edit_case("Backspace deletes the selection made with C-SPC", "hello world", [b"\x00"] + [b"\x1b[C"] * 5 + [b"\x7f"], " world\n")
+    edit_case("Backspace deletes the selection made with C-x SPC", "hello world", [b"\x18 "] + [b"\x1b[C"] * 5 + [b"\x7f"], " world\n")
     edit_case("C-x SPC starts a selection (macOS set-mark key)", "hello world", [b"\x18 "] + [b"\x1b[C"] * 5 + [b"\x7f"], " world\n")
-    edit_case("Backspace deletes a selection across lines", "l1\nl2\nl3", [b"\x00", b"\x0e", b"\x0e", b"\x7f"], "l3\n")
+    edit_case("Backspace deletes a selection across lines", "l1\nl2\nl3", [b"\x18 ", b"\x0e", b"\x0e", b"\x7f"], "l3\n")
 
-    # C-x C-d duplicates the line below.
     edit_case("C-x g goes to a line number", "l1\nl2\nl3", [b"\x18g", b"3", ENTER, b"Z"], "l1\nl2\nZl3\n")
     edit_case("C-x C-d duplicates the line", "l1\nl2", [b"\x18\x04"], "l1\nl1\nl2\n")
 
-    # Whole-line deletion, like VS Code Ctrl+Shift+K.
     edit_case("C-x C-k deletes the current line", "l1\nl2\nl3", [b"\x0e", b"\x18\x0b"], "l1\nl3\n")
     edit_case("C-x C-k deletes the last line", "l1\nl2", [b"\x0e", b"\x18\x0b"], "l1\n")
-    edit_case("C-x C-k deletes every selected line", "l1\nl2\nl3\nl4", [b"\x0e", b"\x00", b"\x0e", b"\x0e", b"\x18\x0b"], "l1\nl4\n")
+    edit_case("C-x C-k deletes every selected line", "l1\nl2\nl3\nl4", [b"\x0e", b"\x18 ", b"\x0e", b"\x0e", b"\x18\x0b"], "l1\nl4\n")
     edit_case("C-x C-k keeps the cursor column", "abcdef\nghijkl", [b"\x1b[C"] * 3 + [b"\x18\x0b", b"Z"], "ghiZjkl\n")
 
-    # Line duplication.
     edit_case("C-c d duplicates the line", "l1\nl2", [HOME, CTRL_C, b"d"], "l1\nl1\nl2\n")
+    edit_case("Option+Right moves forward a word", "hello world", [HOME, b"\x1bf", b"X"], "hello Xworld\n")
+    edit_case("Option+Shift+Right selects a word", "hello world", [HOME, b"\x1b[1;4C", b"\x7f"], "world\n")
+    edit_case("Option+Shift+Left selects a word", "hello world", [END, b"\x1b[1;4D", b"\x7f"], "hello \n")
+    edit_case("Ctrl+Right no longer moves the cursor", "hello world", [HOME, b"\x1b[1;5C", b"X"], "Xhello world\n")
     edit_case("Option+Shift+Down duplicates the line", "l1\nl2", [HOME, OPTION_SHIFT_DOWN], "l1\nl1\nl2\n")
 
-    # Help is on F1 and C-c h now.
     d = tempfile.mkdtemp()
     write(os.path.join(d, "t.txt"), "x\n")
-    out, _ = session(binary, ["t.txt"], d, [F1])
-    check("F1 shows the quick reference", b"quick reference" in out)
+    out, _ = session(binary, ["t.txt"], d, [b"\x03h"])
+    check("C-c h shows the quick reference", b"quick reference" in out)
 
-    # Creating missing folders.
     d = tempfile.mkdtemp()
     session(binary, ["tests/folder/sub/new.txt"], d, [b"hello", SAVE])
     path = os.path.join(d, "tests", "folder", "sub", "new.txt")

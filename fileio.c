@@ -35,10 +35,6 @@ int file_open_read(char *fn)
 	return FIOSUC;
 }
 
-/*
- * Create path and every directory above it that is missing, like mkdir -p.
- * Returns TRUE when the directory exists afterwards.
- */
 int make_dir_path(const char *path)
 {
 	size_t len = strlen(path);
@@ -67,7 +63,6 @@ int make_dir_path(const char *path)
 	return ok;
 }
 
-/* Create the directories a file name needs, so that saving to ./a/b/c.txt works. */
 static int make_parent_dirs(const char *fn)
 {
 	const char *slash = strrchr(fn, '/');

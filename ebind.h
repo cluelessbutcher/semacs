@@ -4,7 +4,6 @@
 #include "line.h"
 
 struct key_tab keytab[NBINDS] = {
-	{ CONTROL | '@', cmd_set_mark },
 	{ CTLX | ' ', cmd_set_mark },
 	{ CONTROL | 'A', cmd_beginning_of_line },
 	{ CONTROL | 'B', cmd_backward_character },
@@ -158,14 +157,6 @@ struct key_tab keytab[NBINDS] = {
 	{ SPEC | '3', cmd_smart_delete },
 	{ SPEC | '5', cmd_previous_page },
 	{ SPEC | '6', cmd_next_page },
-	{ SPEC | 'a', cmd_help },
-	{ SPEC | 'b', cmd_save_file },
-	{ SPEC | 'c', cmd_kmacro_start },
-	{ SPEC | 'd', cmd_kmacro_end_or_call },
-	{ SPEC | CONTROL | 'C', cmd_next_word },
-	{ SPEC | CONTROL | 'D', cmd_previous_word },
-	{ SPEC | CONTROL | 'A', cmd_previous_paragraph },
-	{ SPEC | CONTROL | 'B', cmd_next_paragraph },
 	{ SPEC | CONTROL | 'H', cmd_beginning_of_file },
 	{ SPEC | CONTROL | 'F', cmd_end_of_file },
 	{ SPEC | CONTROL | '3', cmd_delete_next_word },

@@ -1132,11 +1132,6 @@ int cmd_comment_toggle(int f, int n)
 	return TRUE;
 }
 
-/*
- * Delete the whole line the cursor is on, or every line the selection touches,
- * like VS Code's Ctrl+Shift+K. The cursor keeps its column on the line that
- * moves into its place.
- */
 int cmd_kill_whole_line(int f, int n)
 {
 	struct line *first;
@@ -1175,7 +1170,6 @@ int cmd_kill_whole_line(int f, int n)
 			lp = line_next(lp);
 			off = 0;
 		}
-		/* A selection ending at column 0 does not include that line. */
 		last = (left == 0 && off == 0 && prev != NULL) ? prev : lp;
 		if (last == curbp->b_linep)
 			last = line_prev(last);
@@ -1194,7 +1188,6 @@ int cmd_kill_whole_line(int f, int n)
 			break;
 	}
 
-	/* Last line of the buffer: take the newline before the block instead. */
 	start = first;
 	if (line_next(last) == curbp->b_linep && line_prev(first) != curbp->b_linep) {
 		start = line_prev(first);

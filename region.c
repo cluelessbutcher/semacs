@@ -12,7 +12,6 @@ int cmd_kill_region(int f, int n)
 
 	if (curbp->b_mode & MDVIEW)
 		return readonly_error();
-	/* No selection: C-w deletes the word before the cursor, as in shells and VS Code. */
 	if (curwp->w_markp == NULL)
 		return cmd_delete_previous_word(f, n);
 	if ((s = getregion(&region)) != TRUE)

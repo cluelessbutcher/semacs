@@ -2,17 +2,22 @@
 
 C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 
-## Notes for macOS
+## macOS notes
 
-- Set mark / start selection: `C-x SPC`. Ctrl+Space is reserved by macOS for switching the input source, so the editor never receives it.
-- Go to line: `C-x g`.
-- Keys that macOS may use for its own shortcuts (Ctrl+Space, Ctrl+Arrow for Spaces, Cmd combinations) are avoided for every editor command. Option (Alt) combinations work when the terminal is set to treat Option as Meta.
+This keymap avoids the keys that macOS 26 reserves for its own features: input-source (language) switching, Spaces, Mission Control, Spotlight and the function keys.
+
+- Ctrl+Space is not bound, because macOS uses it to switch the input source. Set the mark and start a selection with `C-x SPC`.
+- Ctrl+Left, Ctrl+Right, Ctrl+Up and Ctrl+Down are not bound, because macOS uses them for Spaces and Mission Control. Use the Option forms instead: `M-f`, `M-b`, `M-{`, `M-}`, and `M-S-<left>` / `M-S-<right>` to select by word.
+- F1 to F12 are not bound, because on a Mac they control brightness, volume, Mission Control and similar functions. Each command that used them has a Control-key form: help `C-c h`, save `C-x C-s`, keyboard macros `C-x (`, `C-x )` and `C-x e`.
+- No Command (Cmd) key combinations are bound, so Spotlight (Cmd+Space), Cmd+Tab and application shortcuts keep working.
+- Go to line is `C-x g`.
+- Terminal setting: turn on Option as Meta, so that the Option key sends Alt/Meta to the editor. In Terminal.app this is Settings, Profiles, Keyboard, "Use Option as Meta key". In iTerm2 it is Profiles, Keys, "Left Option key acts as: Esc+".
 
 ## Help
 
 | Key | Action |
 |---|---|
-| `F1` / `C-c h` | Quick-reference help |
+| `C-c h` | Quick-reference help |
 | `M-x` | Run any command by name (TAB completes) |
 
 ## Files
@@ -22,7 +27,7 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 | `C-x C-f` / `C-c f` | Open a file (TAB completes; a name ending in / creates that folder) |
 | `C-x C-r` | Open a file read-only |
 | `C-x C-v` | Replace this buffer with another file |
-| `C-x C-s` / `F2` | Save the file (creates missing folders) |
+| `C-x C-s` | Save the file (creates missing folders) |
 | `C-x s` / `C-c s` | Save modified files, asking about each one |
 | `C-x C-w` | Write to a new name (creates missing folders; a name ending in / keeps the file name) |
 | `C-x i` | Insert a file at the cursor |
@@ -63,14 +68,14 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 | `C-b` / `<left>` | One character left |
 | `C-n` / `<down>` | One line down (keeps the column) |
 | `C-p` / `<up>` | One line up |
-| `M-f` / `C-<right>` / `M-<right>` | One word right |
-| `M-b` / `C-<left>` / `M-<left>` | One word left |
+| `M-f` / `M-<right>` | One word right |
+| `M-b` / `M-<left>` | One word left |
 | `C-a` | Start of line |
 | `C-e` / `<end>` | End of line |
 | `<home>` | First non-blank character; press again for column 0 |
 | `M-m` | First non-blank character of the line |
-| `M-}` / `C-<down>` | Next paragraph |
-| `M-{` / `C-<up>` | Previous paragraph |
+| `M-}` | Next paragraph |
+| `M-{` | Previous paragraph |
 | `M-<` / `C-<home>` | Start of the buffer |
 | `M->` / `C-<end>` | End of the buffer |
 | `C-x g` / `M-g g` / `M-g M-g` / `C-c g` | Go to a line number |
@@ -132,11 +137,10 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 
 | Key | Action |
 |---|---|
-| `C-x SPC` | Start a selection at the cursor (press twice to cancel; `C-u C-x SPC` jumps to the mark). This is the macOS key; see Notes for macOS below |
-| `C-SPC` / `C-@` | Same as `C-x SPC`, where the terminal sends it (not on macOS: Ctrl+Space switches the input source) |
+| `C-x SPC` | Start a selection at the cursor (press twice to cancel; `C-u C-x SPC` jumps to the mark) |
 | `S-<arrows>` | Select while moving (VS Code style) |
 | `S-<home>` / `S-<end>` | Select to the start or end of the line |
-| `C-S-<left>` / `C-S-<right>` | Select by word |
+| `M-S-<left>` / `M-S-<right>` | Select by word (Option+Shift+arrows) |
 | `S-<prior>` / `S-<next>` | Select by page |
 | `C-x h` | Select the whole buffer |
 | `M-h` | Select the paragraph |
@@ -206,10 +210,9 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 
 | Key | Action |
 |---|---|
-| `C-x (` / `F3` | Start recording |
+| `C-x (` | Start recording |
 | `C-x )` | Stop recording |
 | `C-x e` | Play the last macro (`C-u 10 C-x e` plays it ten times) |
-| `F4` | Stop recording, or play the macro |
 
 ## Toggles and settings
 
@@ -246,7 +249,7 @@ C = Control, M = Alt (Option on macOS, or Esc then the key), S = Shift.
 | `<left>` / `<right>` / `C-b` / `C-f` | Move the cursor |
 | `C-a` / `<home>` | Start of the input |
 | `C-e` / `<end>` | End of the input |
-| `M-b` / `M-f` / `C-<left>` / `C-<right>` | Move by word |
+| `M-b` / `M-f` | Move by word |
 | `DEL` / `C-h` | Delete the character before the cursor |
 | `C-d` / `<delete>` | Delete the character under the cursor |
 | `M-DEL` / `C-w` | Delete the previous word (in file prompts: the previous path part) |

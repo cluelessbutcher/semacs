@@ -17,10 +17,6 @@ static int kbdpoll;
 static struct termios otermios;
 static struct termios ntermios;
 
-/*
- * These terminal flags are not defined on every system (macOS has no OLCUC
- * or XCASE). Where a system lacks one, use 0 so clearing it changes nothing.
- */
 #ifndef OLCUC
 #define OLCUC 0
 #endif

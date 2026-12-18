@@ -2,7 +2,6 @@
 #include <sys/stat.h>
 #include <stdbool.h>
 
-/* macOS names the modification time field st_mtimespec, Linux and BSD st_mtim. */
 #ifdef __APPLE__
 #define STAT_MTIME(st) ((st).st_mtimespec)
 #else
